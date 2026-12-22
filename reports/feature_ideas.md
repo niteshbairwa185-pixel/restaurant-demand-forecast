@@ -11,3 +11,5 @@
 | History length (cold start) | Some stores have very few rows |
 | Reservations known before the forecast date | Use reserve_datetime to avoid leakage |
 | Same-weekday history anchored at the forecast start (for example the average of the last 4 same weekdays before the forecast date, and lag 7 and lag 14 only where available) | Autocorrelation of daily average visitors is 0.77 at lag 7 and 0.69 at lag 14. A 39-day horizon means plain lag_7 is not known for most test days |
+| Store x weekday interaction (done) | Adding it to the linear model lowers the validation RMSLE from 0.599 to 0.546. The gain over the store x weekday baseline is small (0.0046, 95% interval 0.0031 to 0.0067) but clearly above zero |
+| Weekday and weekend holiday flags (done) | Overall validation RMSLE stays at 0.546; on the single validation holiday (553 rows) it improves from 0.681 to 0.671. Weak evidence because it is one date |

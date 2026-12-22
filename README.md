@@ -46,8 +46,27 @@ python -m pytest
 ```
 Download the Kaggle files into `data/raw/`.
 
-## Planned work
-- Baseline forecasts and a time-based validation
-- Feature pipeline (calendar, holidays, store history)
+## Results so far
+Validation window: the last 39 days of the training data (2017-03-15 to 2017-04-22). Lower RMSLE is better.
+
+| Model | RMSLE |
+|---|---|
+| Naive (last value) | 0.838 |
+| Global median | 0.833 |
+| Seasonal naive (last same weekday) | 0.676 |
+| Store median | 0.624 |
+| Store log-mean | 0.622 |
+| Mean of the last 4 same weekdays | 0.573 |
+| Store x weekday log-mean | 0.551 |
+| Linear (store + weekday + holiday) | 0.599 |
+| Linear with store x weekday and holiday flag | 0.546 |
+
+The linear model with a store x weekday term is slightly better than the strongest baseline (RMSLE 0.546 against 0.551, a gain of about 0.8%; 95% bootstrap interval 0.0031 to 0.0067 across the 39 validation dates). On an earlier 39-day window the gain is only about 0.001, so the two are close. The validation window contains one holiday date, the test period four.
+
+## Status and next steps
+Done: data loader with tests, exploratory analysis, time-based validation, baseline forecasts, linear models with interactions, error analysis and model comparison with bootstrap intervals.
+
+Next:
+- Feature pipeline (days around Golden Week, store history, reservations known before the forecast date)
 - Gradient boosting with tuning and error analysis
 - API, container and monitoring
