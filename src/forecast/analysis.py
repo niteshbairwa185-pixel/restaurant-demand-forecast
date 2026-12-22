@@ -24,6 +24,7 @@ def score_by_group(actual, pred, groups):
         rmsle=lambda r: float(np.sqrt(np.mean(r**2))),
     )
 
+
 def bootstrap_rmsle_difference(actual, pred_a, pred_b, groups, n_boot=2000, seed=0):
     """RMSLE of model A minus RMSLE of model B, with a 95% bootstrap interval.
 
