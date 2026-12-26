@@ -41,7 +41,7 @@ data/raw/       Kaggle files (not committed)
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # macOS / Linux
-pip install -e ".[dev]"
+pip install -e ".[dev,notebooks]"
 python -m pytest
 ```
 Download the Kaggle files into `data/raw/`.

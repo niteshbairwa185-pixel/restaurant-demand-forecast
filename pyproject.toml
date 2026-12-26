@@ -6,11 +6,11 @@ build-backend = "setuptools.build_meta"
 name = "forecast"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["pandas", "numpy"]
+dependencies = ["pandas", "numpy", "scikit-learn"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
-
+notebooks = ["matplotlib", "jupyter"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
