@@ -1,4 +1,5 @@
 # Restaurant Visitor Forecasting
+[![Tests](https://github.com/niteshbairwa185-pixel/restaurant-demand-forecast/actions/workflows/tests.yml/badge.svg)](https://github.com/niteshbairwa185-pixel/restaurant-demand-forecast/actions/workflows/tests.yml)
 
 Forecast daily visitors for about 800 Japanese restaurants for the next 39 days, using the Recruit Restaurant Visitor Forecasting data from Kaggle.
 
@@ -29,15 +30,16 @@ Forecast daily visitors for about 800 Japanese restaurants for the next 39 days,
 
 ## Repository layout
 ```text
-src/forecast/   reusable code (data loading and validation)
+src/forecast/   data loading, validation, metrics, baselines, linear models, backtesting, analysis
 tests/          unit tests
-notebooks/      exploratory analysis on the real data
+notebooks/      EDA, modelling and backtest experiments
 reports/        problem framing, data dictionary, feature ideas, figures
 data/raw/       Kaggle files (not committed)
 ```
 
 ## Getting started
 ```bash
+Requires Python 3.12 or newer
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # macOS / Linux
@@ -67,6 +69,6 @@ The linear model with a store x weekday term is slightly better than the stronge
 Done: data loader with tests, exploratory analysis, time-based validation, baseline forecasts, linear models with interactions, error analysis and model comparison with bootstrap intervals.
 
 Next:
-- Feature pipeline (days around Golden Week, store history, reservations known before the forecast date)
+- Feature pipeline (days around Golden Week, store history, reservations known at the cutoff)
 - Gradient boosting with tuning and error analysis
 - API, container and monitoring

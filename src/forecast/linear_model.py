@@ -21,7 +21,7 @@ def make_features(rows, calendar, interactions=False, holiday_split=False):
     """
     flags = calendar.set_index("calendar_date")["holiday_flg"]
     holiday = rows["visit_date"].map(flags).fillna(0).to_numpy()
-    weekday = rows["visit_date"].dt.dayofweek.to_numpy()
+    weekday = rows["visit_date"].dt.day_of_week.to_numpy()
 
     features = pd.DataFrame({"air_store_id": rows["air_store_id"].to_numpy(), "weekday": weekday})
     if interactions:

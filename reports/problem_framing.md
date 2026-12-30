@@ -6,9 +6,9 @@
 2. **Target:** `visitors`, the number of visitors per restaurant per day.
 3. **Unit:** one restaurant, one day (`air_store_id` + `visit_date`).
 4. **Horizon:** 39 days (2017-04-23 to 2017-05-31, as in `sample_submission`).
-5. **Known at forecast time:**
-   - past visitors of each restaurant
-   - reservations already made (only rows with `reserve_datetime` before the forecast date)
+5. **Known at forecast time:** the cutoff is the last date of data available when the forecast is made.
+   - visitors of each restaurant up to and including the cutoff
+   - reservations made up to the end of the cutoff date (`reserve_datetime`)
    - the calendar, because weekdays and holidays are known in advance
 6. **Metric:** RMSLE (the competition metric; it judges errors relative to size) and MAE (average error in visitors).
    **Validation:** the last 39 days of the training data (2017-03-15 to 2017-04-22), so the model is tested only on days it has not seen.
@@ -17,7 +17,7 @@
 
 - **Business risk:** if the forecast is too high, food is wasted and money is lost. If it is too low, food runs out, customers leave and ratings can drop. The two errors do not cost the same.
 - **Missing rows:** a missing row can mean the restaurant was closed or that nothing was recorded, so missing rows must not be filled with 0.
-- **Leakage:** a prediction for day D may only use information available before day D. This applies to rolling averages (use `shift`) and to reservations (use `reserve_datetime`).
+- **Leakage:** a forecast may only use information known at the cutoff, not everything before day D. With a 39-day horizon, day D can be 39 days after the cutoff, so `shift(1)` would read days that have not happened yet. History features are computed from data up to the cutoff, and reservations are filtered by `reserve_datetime`.
 - **Reservation duplicates:** some reservation rows share the same store, visit time and booking time. They look like separate bookings, so they are summed, not dropped.
 - **HPG coverage:** only 150 of the 829 Air stores have an HPG ID, so HPG reservation data will help only some restaurants.
 - **Outliers:** `visitors` is right-skewed (median 17, max 877), so extreme days need a look in EDA.
