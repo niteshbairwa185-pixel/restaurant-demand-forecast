@@ -29,27 +29,54 @@ def rolling_origin_splits(
         yield train, valid, cutoff
 
 
+def score_models(train, valid, models):
+    """Score every model on one window. Returns one row per model.
+
+    Models get `valid` without the `visitors` column, so they cannot read the
+    values they are asked to predict.
+    """
+    inputs = valid.drop(columns="visitors")
+    rows = []
+    for name, predict in models.items():
+        pred = predict(train, inputs)
+        rows.append(
+            {
+                "model": name,
+                "rmsle": rmsle(valid["visitors"], pred),
+                "mae": mae(valid["visitors"], pred),
+                "rows": len(valid),
+                "stores": valid["air_store_id"].nunique(),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def score_cutoff(df, models, cutoff, horizon_days=39, date_col="visit_date"):
+    """Train on data up to `cutoff` and score the next `horizon_days` days."""
+    cutoff = pd.Timestamp(cutoff)
+    end = cutoff + pd.Timedelta(days=horizon_days)
+    train = df[df[date_col] <= cutoff]
+    valid = df[(df[date_col] > cutoff) & (df[date_col] <= end)]
+    if train.empty or valid.empty:
+        raise ValueError("no training or validation rows for this cutoff")
+    results = score_models(train, valid, models)
+    results.insert(0, "cutoff", cutoff)
+    return results
+
+
 def run_backtest(df, models, **split_options):
     """Score every model on every window.
 
     `models` maps a name to a function predict(train, valid) that returns one
     prediction per row of `valid`. Returns one row per window and model.
     """
-    rows = []
+    results = []
     for window, (train, valid, cutoff) in enumerate(rolling_origin_splits(df, **split_options), start=1):
-        for name, predict in models.items():
-            pred = predict(train, valid)
-            rows.append(
-                {
-                    "window": window,
-                    "cutoff": cutoff,
-                    "model": name,
-                    "rmsle": rmsle(valid["visitors"], pred),
-                    "mae": mae(valid["visitors"], pred),
-                    "rows": len(valid),
-                }
-            )
-    return pd.DataFrame(rows)
+        scores = score_models(train, valid, models)
+        scores.insert(0, "cutoff", cutoff)
+        scores.insert(0, "window", window)
+        results.append(scores)
+    return pd.concat(results, ignore_index=True)
 
 
 def summarize_backtest(results, reference):
