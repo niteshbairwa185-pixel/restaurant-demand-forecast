@@ -14,7 +14,7 @@ def make_rows(dates, stores=("air_a", "air_b")):
     for day in dates:
         for store in stores:
             log_value = STORE_LEVEL[store]
-            log_value += 0.5 if day.dayofweek >= 5 else 0.0
+            log_value += 0.5 if day.day_of_week >= 5 else 0.0
             log_value += 0.3 if day in HOLIDAYS else 0.0
             rows.append((store, day, np.expm1(log_value)))
     return pd.DataFrame(rows, columns=["air_store_id", "visit_date", "visitors"])
@@ -73,7 +73,7 @@ def make_opposite_stores(dates):
     # store a is busy on weekdays, store b on weekends: no single weekday effect fits both
     rows = []
     for day in dates:
-        weekend = day.dayofweek >= 5
+        weekend = day.day_of_week >= 5
         rows.append(("air_a", day, np.expm1(2.0 if weekend else 4.0)))
         rows.append(("air_b", day, np.expm1(4.0 if weekend else 2.0)))
     return pd.DataFrame(rows, columns=["air_store_id", "visit_date", "visitors"])
@@ -109,9 +109,9 @@ def test_holiday_split_learns_different_effects_for_weekday_and_weekend_holidays
     rows = []
     for day in pd.date_range("2016-01-04", "2016-03-27"):
         for store in ("air_a", "air_b"):
-            log_value = STORE_LEVEL[store] + (0.5 if day.dayofweek >= 5 else 0.0)
+            log_value = STORE_LEVEL[store] + (0.5 if day.day_of_week >= 5 else 0.0)
             if day in holidays:
-                log_value += -0.2 if day.dayofweek >= 5 else 0.3
+                log_value += -0.2 if day.day_of_week >= 5 else 0.3
             rows.append((store, day, np.expm1(log_value)))
     data = pd.DataFrame(rows, columns=["air_store_id", "visit_date", "visitors"])
     calendar = make_calendar(holidays=holidays)

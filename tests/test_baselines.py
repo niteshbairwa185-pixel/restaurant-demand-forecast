@@ -9,7 +9,7 @@ def make_train():
     # store a: 10 visitors on weekdays, 30 on weekends; store b: always 100
     rows = []
     for day in pd.date_range("2016-01-04", periods=14):
-        rows.append(("air_a", day, 10 if day.dayofweek < 5 else 30))
+        rows.append(("air_a", day, 10 if day.day_of_week < 5 else 30))
         rows.append(("air_b", day, 100))
     return pd.DataFrame(rows, columns=["air_store_id", "visit_date", "visitors"])
 
