@@ -3,6 +3,7 @@ import pandas as pd
 import pytest
 
 from forecast import backtest
+from forecast.backtest import score_cutoff
 
 
 def make_df(start="2016-01-01", end="2016-12-31"):
@@ -66,7 +67,7 @@ def test_score_cutoff_hides_the_future_from_models():
 
         return np.full(len(valid), 10.0)
 
-    result = backtest.score_cutoff(
+    result = score_cutoff(
         make_df(),
         {"spy": spy},
         cutoff="2016-04-22",
