@@ -1,4 +1,5 @@
 # Restaurant Visitor Forecasting
+[![Tests](https://github.com/niteshbairwa185-pixel/restaurant-demand-forecast/actions/workflows/tests.yml/badge.svg)](https://github.com/niteshbairwa185-pixel/restaurant-demand-forecast/actions/workflows/tests.yml)
 
 Forecast daily visitors for about 800 Japanese restaurants for the next 39 days, using the Recruit Restaurant Visitor Forecasting data from Kaggle.
 
@@ -29,15 +30,16 @@ Forecast daily visitors for about 800 Japanese restaurants for the next 39 days,
 
 ## Repository layout
 ```text
-src/forecast/   reusable code (data loading and validation)
+src/forecast/   data loading, validation, metrics, baselines, linear models, backtesting, analysis
 tests/          unit tests
-notebooks/      exploratory analysis on the real data
+notebooks/      EDA, modelling and backtest experiments
 reports/        problem framing, data dictionary, feature ideas, figures
 data/raw/       Kaggle files (not committed)
 ```
 
 ## Getting started
 ```bash
+Requires Python 3.12 or newer
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # macOS / Linux
