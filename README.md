@@ -67,6 +67,6 @@ The linear model with a store x weekday term is slightly better than the stronge
 Done: data loader with tests, exploratory analysis, time-based validation, baseline forecasts, linear models with interactions, error analysis and model comparison with bootstrap intervals.
 
 Next:
-- Feature pipeline (days around Golden Week, store history, reservations known before the forecast date)
+- Feature pipeline (days around Golden Week, store history, reservations known at the cutoff)
 - Gradient boosting with tuning and error analysis
 - API, container and monitoring
