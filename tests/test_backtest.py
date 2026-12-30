@@ -39,12 +39,43 @@ def test_invalid_options_raise():
 def test_run_backtest_gives_one_row_per_window_and_model():
     models = {
         "constant 10": lambda train, valid: np.full(len(valid), 10.0),
-        "perfect": lambda train, valid: valid["visitors"].to_numpy(),
+        "constant 5": lambda train, valid: np.full(len(valid), 5.0),
     }
-    results = backtest.run_backtest(make_df(), models, horizon_days=30, step_days=10, n_windows=4)
+
+    results = backtest.run_backtest(
+        make_df(),
+        models,
+        horizon_days=30,
+        step_days=10,
+        n_windows=4,
+    )
+
     assert len(results) == 8
-    assert set(results["model"]) == {"constant 10", "perfect"}
-    assert (results.loc[results["model"] == "perfect", "rmsle"] == 0).all()
+    assert set(results["model"]) == {"constant 10", "constant 5"}
+    assert (
+        results.loc[results["model"] == "constant 10", "rmsle"] == 0
+    ).all()
+
+
+def test_score_cutoff_hides_the_future_from_models():
+    seen = {}
+
+    def spy(train, valid):
+        seen["last_train_date"] = train["visit_date"].max()
+        seen["valid_columns"] = list(valid.columns)
+
+        return np.full(len(valid), 10.0)
+
+    result = backtest.score_cutoff(
+        make_df(),
+        {"spy": spy},
+        cutoff="2016-04-22",
+        horizon_days=39,
+    )
+
+    assert seen["last_train_date"] == pd.Timestamp("2016-04-22")
+    assert "visitors" not in seen["valid_columns"]
+    assert result.loc[0, "rows"] == 39
 
 
 def test_summary_counts_the_windows_a_model_wins():
