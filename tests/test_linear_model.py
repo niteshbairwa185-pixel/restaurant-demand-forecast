@@ -91,7 +91,7 @@ def test_interactions_capture_store_specific_weekday_patterns():
 
 def test_unseen_store_and_weekday_pair_falls_back_to_the_additive_effects():
     train = make_rows(pd.date_range("2016-01-04", "2016-03-13"))
-    train = train[~((train["air_store_id"] == "air_b") & (train["visit_date"].dt.dayofweek == 6))]
+    train = train[~((train["air_store_id"] == "air_b") & (train["visit_date"].dt.day_of_week == 6))]
     valid = pd.DataFrame(
         {
             "air_store_id": ["air_b"],

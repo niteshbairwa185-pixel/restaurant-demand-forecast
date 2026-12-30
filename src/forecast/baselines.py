@@ -46,7 +46,7 @@ def store_weekday_log_mean(train, valid):
     history = pd.DataFrame(
         {
             "air_store_id": train["air_store_id"].to_numpy(),
-            "weekday": train["visit_date"].dt.dayofweek.to_numpy(),
+            "weekday": train["visit_date"].dt.day_of_week.to_numpy(),
             "log_visitors": np.log1p(train["visitors"]).to_numpy(),
         }
     )
@@ -59,7 +59,7 @@ def store_weekday_log_mean(train, valid):
     rows = pd.DataFrame(
         {
             "air_store_id": valid["air_store_id"].to_numpy(),
-            "weekday": valid["visit_date"].dt.dayofweek.to_numpy(),
+            "weekday": valid["visit_date"].dt.day_of_week.to_numpy(),
         }
     )
     merged = rows.merge(table, on=["air_store_id", "weekday"], how="left")
